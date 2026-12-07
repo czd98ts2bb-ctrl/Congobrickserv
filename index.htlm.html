@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CongoBrick — Investir dans le futur</title>
+<style>
+:root{--bg:#F8FAFC;--sf:#FFFFFF;--tx:#0F172A;--mu:#64748B;--or:#EA580C;--or-hover:#C2410C;--or-soft:#FFF7ED;--on:#FFFFFF;--ln:#E2E8F0;--warn-bg:#FEF3C7;--warn-tx:#92400E;--ok-tx:#16A34A;--shadow:0 6px 20px rgba(15,23,42,.06);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top,0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--sf);border-bottom:1px solid var(--ln);padding:10px 18px}
+.header-inner{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-btn{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:6px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+.brand-btn img{height:46px;width:auto;object-fit:contain;display:block}
+.brand-slogan{font-size:9px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#334155}
+.hl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hl button.link{background:none;border:0;padding:8px 10px;color:var(--mu);font-weight:600;font-size:14px;cursor:pointer;border-radius:8px}
+.hl button.link:hover{color:var(--tx);background:var(--bg)}
+main{max-width:980px;margin:0 auto;padding:20px 18px 104px}
+section{display:none;animation:fadeIn .2s ease}
+section.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:27px;font-weight:800;margin:0 0 6px;letter-spacing:-.5px}
+h2{font-size:19px;font-weight:700;margin:22px 0 12px}
+p{color:var(--mu);margin:6px 0}
+.hero{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:24px;box-shadow:var(--shadow);margin-bottom:22px}
+.pill-tag{display:inline-block;background:var(--or-soft);color:var(--or);font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.search-bar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+@media (max-width:600px){.search-bar{grid-template-columns:1fr}}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+@media (max-width:720px){.perks{grid-template-columns:1fr}}
+.perk{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.perk b{display:block;font-size:15px;margin-bottom:4px}
+.perk span{font-size:13px;color:var(--mu)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(275px,1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;overflow:hidden;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;width:100%;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--or)}
+.ph-wrap{position:relative;height:175px;width:100%;background:var(--ln);overflow:hidden}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:56px}
+.badge{position:absolute;top:10px;left:10px;background:rgba(15,23,42,.82);backdrop-filter:blur(4px);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+.badge.featured{background:var(--or);color:var(--on)}
+.cb{padding:14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pr{color:var(--or);font-weight:800;font-size:18px}
+.title-card{font-weight:700;font-size:15px;color:var(--tx)}
+.meta{font-size:13px;color:var(--mu);margin-top:2px}
+.loc{font-size:12px;color:var(--mu);margin-top:auto;padding-top:8px;border-top:1px solid var(--ln)}
+input,select,textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);padding:10px 14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--or)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{min-height:38px;padding:0 16px;border-radius:20px;border:1px solid var(--ln);background:var(--sf);cursor:pointer;font-size:14px;font-weight:500}
+.chip.a{background:var(--or);color:var(--on);border-color:var(--or);font-weight:700}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--or);color:var(--on);font-weight:700;cursor:pointer;width:100%;transition:.2s}
+.btn:hover{background:var(--or-hover)}
+.btn.o{background:transparent;border:1.5px solid var(--or);color:var(--or)}
+.btn.o:hover{background:var(--or-soft)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;width:auto}
+.btn.dark{background:var(--bg);color:var(--tx);border:1px solid var(--ln)}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.deal-box{background:var(--or-soft);border:1px solid var(--or);border-radius:14px;padding:14px 16px;margin:14px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:14px 0}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:22px;color:var(--or)}
+.kpi small{color:var(--mu);font-size:12px}
+.status-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.status-pending{background:var(--warn-bg);color:var(--warn-tx)}
+.status-live{background:rgba(22,163,74,.14);color:var(--ok-tx)}
+.perm-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--ln);margin:2px 4px 2px 0;color:var(--mu)}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--ln)}
+.list-row:last-child{border-bottom:0}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.detail-ph{position:relative;width:100%;height:280px;border-radius:16px;margin-bottom:16px;overflow:hidden}
+.detail-ph .ph{font-size:96px}
+.specs-bar{display:flex;gap:16px;flex-wrap:wrap;padding:12px 16px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;margin:12px 0;font-weight:600;font-size:14px}
+.msgs{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:280px;overflow-y:auto}
+.m{max-width:80%;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--ln);font-size:14px}
+.m.me{align-self:flex-end;background:var(--or);color:var(--on);border:0;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{width:auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--sf);border-top:1px solid var(--ln);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;min-height:60px;background:none;border:0;color:var(--mu);cursor:pointer;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button.a{color:var(--or)}
+nav svg{width:20px;height:20px;stroke-width:2}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:var(--tx)}
+.ok{color:var(--ok-tx);font-weight:600;margin-top:10px}
+.err{color:#DC2626;font-weight:600;margin-top:10px;font-size:13px}
+.tabs-mini{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.prof-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--or);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;flex-shrink:0}
+.prof-info{flex:1;min-width:160px}
+.prof-info h2{margin:6px 0 2px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--or)}
+.stat small{font-size:11px;color:var(--mu)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{min-height:38px;border:0;border-radius:9px;background:none;color:var(--mu);font-weight:600;font-size:13px;cursor:pointer}
+.seg button.a{background:var(--sf);color:var(--or);box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.auth-card{max-width:460px;margin:0 auto}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.th{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--ln)}
+.th img{width:100%;height:100%;object-fit:cover;cursor:pointer;display:block}
+.th button{position:absolute;top:2px;right:2px;width:20px;height:20px;border:0;border-radius:50%;background:rgba(15,23,42,.8);color:#fff;font-size:12px;line-height:1;cursor:pointer;padding:0}
+.th em{position:absolute;bottom:0;left:0;right:0;background:var(--or);color:#fff;font-size:9px;text-align:center;font-style:normal}
+.addph{cursor:pointer;display:inline-flex;align-items:center;width:auto}
+.av{width:40px;height:40px;border-radius:50%;background:var(--or);color:var(--on);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;object-fit:contain}
+.av.sm{width:30px;height:30px;font-size:11px}
+img.av{background:#fff;border:1px solid var(--ln);padding:2px}
+.mrow{display:flex;gap:8px;align-items:flex-end}
+.mrow.me{flex-direction:row-reverse;align-self:flex-end}
+.mrow .m{max-width:75%}
+.mrow.me .m{background:var(--or);color:var(--on);border:0}
+.mh{font-size:11px;opacity:.8;margin-bottom:2px}
+.conv{cursor:pointer}.conv:hover{background:var(--bg)}
+.like{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.93);color:#0F172A;border-radius:20px;padding:4px 11px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.like.on{color:#DC2626}
+.chatbox{background:#ECE5DD;border-radius:14px;padding:12px;max-height:none;height:min(58vh,460px);gap:4px}
+.mrow .m{position:relative;background:#fff;color:#0F172A;border:0;box-shadow:0 1px 1px rgba(0,0,0,.13);border-radius:10px 10px 10px 2px;padding:6px 10px 4px;max-width:78%;font-size:14.5px;word-wrap:break-word}
+.mrow.me .m{background:#DCF8C6;color:#0F172A;border-radius:10px 10px 2px 10px}
+.mrow .m::after{content:"";display:block;clear:both}
+.nm{font-size:12px;font-weight:700;color:#C2410C;margin-bottom:1px}
+.mt{float:right;font-size:10.5px;color:#667781;margin:5px 0 0 10px;display:inline-flex;gap:3px;align-items:center}
+.tk{color:#8696a0;letter-spacing:-2px}.tk.rd{color:#34B7F1}
+.dsep{text-align:center;margin:8px 0}
+.dsep span{background:#fff;color:#54656f;font-size:12px;padding:3px 10px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.refcard{background:rgba(15,23,42,.07);border-left:4px solid var(--or);border-radius:6px;padding:6px 8px;margin:2px 0 4px;font-size:12.5px}
+.refcard b{display:block}
+.composer{display:flex;gap:8px;align-items:center;margin-top:10px}
+.composer input{flex:1;border-radius:24px;min-height:44px}
+.sendbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--or);color:#fff;font-size:18px;cursor:pointer;flex-shrink:0}
+.unread{background:#25D366;color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;margin-left:6px}
+.auth-intro{text-align:center;margin:8px 0 18px}
+.chat-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln);padding-bottom:12px}
+.chat-head .avatar{width:38px;height:38px;font-size:14px}
+.empty{text-align:center;padding:18px;color:var(--mu);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <button class="brand-btn" data-go="accueil" title="CongoBrick — Investir dans le futur">
+      <img id="brand-logo" alt="CongoBrick">
+    </button>
+    <div class="hl">
+      <button class="link" id="admin-nav-btn" data-go="admin" style="display:none;color:var(--or);font-weight:700">★ Admin</button>
+      <button class="link" id="logout-admin-btn" style="display:none;color:#DC2626;font-weight:700">Déconnexion Admin</button>
+      <button class="link" data-go="apropos">À propos</button>
+      <button class="link" id="header-auth-btn" data-go="compte">Connexion / Compte</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="accueil">
+    <div class="hero">
+      <span class="pill-tag">Immobilier &amp; Publicité · République du Congo</span>
+      <h1>Trouvez le bien idéal et donnez de l’impact à vos annonces.</h1>
+      <p>Une plateforme pensée pour connecter acheteurs, propriétaires et agences avec un accompagnement clair.</p>
+      <div class="search-bar">
+        <input id="home-q" placeholder="Rechercher par ville, quartier ou type de bien (ex: Loandjili, Kintélé)...">
+        <button class="btn" id="home-search-btn" style="width:auto">Rechercher</button>
+      </div>
+    </div>
+    <div class="perks">
+      <div class="perk"><b>Visibilité ciblée</b><span>Mettez vos biens « À la une » pour capter les acheteurs actifs en priorité.</span></div>
+      <div class="perk"><b>Discussion &amp; accord clair</b><span>Échangez avec l’équipe CongoBrick et validez ensemble les conditions avant mise en ligne.</span></div>
+      <div class="perk"><b>Pensé pour le terrain</b><span>Discussion directe avec les administrateurs et navigation fluide sur mobile.</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">Annonces à la une</h2>
+      <button style="background:none;border:0;color:var(--or);font-weight:700;cursor:pointer" data-go="recherche">Toutes les annonces →</button>
+    </div>
+    <div class="grid" id="home-list" style="margin-top:14px"></div>
+  </section>
+
+  <section id="recherche">
+    <h1>Explorer les biens</h1>
+    <input id="q" placeholder="Filtrer par ville, quartier, type ou titre...">
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="s-list"></div>
+  </section>
+
+  <section id="bien">
+    <button class="chip" data-go="recherche" style="margin-bottom:14px">← Retour aux annonces</button>
+    <div id="detail"></div>
+  </section>
+
+  <section id="publier">
+    <h1>Proposer une annonce</h1>
+    <p>Remplissez les détails du bien : la demande sera envoyée pour discussion, accord sur le pourcentage et validation.</p>
+    <div class="box">
+      <div class="form-group"><label>Titre de l’annonce</label><input id="p-title" placeholder="Ex: Villa moderne 4 pièces avec cour"></div>
+      <div class="row" style="margin-bottom:12px">
+        <div style="flex:1"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px">Type de bien</label>
+          <select id="p-type"><option value="Maison">Maison</option><option value="Appartement">Appartement</option><option value="Terrain">Terrain</option><option value="Local commercial">Local commercial</option></select></div>
+        <div style="flex:1"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px">Transaction</label>
+          <select id="p-mode"><option value="Acheter">À vendre</option><option value="Louer">À louer</option></select></div>
+      </div>
+      <div class="row" style="margin-bottom:12px">
+        <div style="flex:1"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px">Ville &amp; Quartier</label><input id="p-loc" placeholder="Ex: Pointe-Noire, Mpita"></div>
+        <div style="flex:1"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:5px">Prix estimé (FCFA)</label><input id="p-price" type="number" placeholder="Ex: 45000000"></div>
+      </div>
+      <div class="form-group"><label>Surface &amp; Caractéristiques</label><input id="p-specs" placeholder="Ex: 240 m² · 3 chambres · 2 SDB"></div>
+      <div class="form-group"><label>Votre téléphone / WhatsApp de contact</label><input id="p-contact" type="tel" placeholder="Ex: +242 06 000 00 00"></div>
+      <div class="form-group"><label>Pourcentage / Commission proposée à CongoBrick</label>
+        <select id="p-comm"><option value="5%">5% sur transaction conclue (à confirmer)</option><option value="10%">10% sur transaction conclue (à confirmer)</option><option value="Pack pub">Option publicitaire / mise en avant à discuter</option></select></div>
+      <div class="form-group"><label>Description</label><textarea id="p-desc" rows="3" placeholder="Accès, équipements, documents, disponibilité..."></textarea></div>
+      <div class="deal-box">
+        <b style="color:var(--tx)">Étapes avant mise en ligne :</b>
+        <p style="margin:4px 0 0;font-size:13px;color:var(--tx)">1. Votre bien passe en <b>« En attente »</b>.<br>2. Discussion sur les modalités et le pourcentage dans votre compte.<br>3. Validation et publication sur CongoBrick.</p>
+      </div>
+      <div class="form-group"><label>Photos du bien (jusqu’à 4)</label><input id="p-photos" type="file" accept="image/*" multiple><div class="thumbs" id="p-thumbs"></div></div>
+      <label style="display:flex;align-items:center;gap:10px;margin-bottom:14px;cursor:pointer">
+        <input type="checkbox" id="p-feat" style="width:18px;height:18px" checked>
+        <span>Souhaiter une mise en avant <b>« À la une »</b></span>
+      </label>
+      <button class="btn" id="publish-btn">Envoyer et discuter dans mon compte</button>
+      <p class="ok" id="pub-msg"></p><p class="err" id="pub-err"></p>
+    </div>
+  </section>
+
+  <section id="compte">
+    <div id="user-profile-card" class="box" style="display:none">
+      <div class="prof-head">
+        <div class="avatar" id="prof-avatar"></div>
+        <div class="prof-info"><span class="status-pill status-live">● Compte actif</span><h2 id="prof-name"></h2><div id="prof-meta" style="font-size:13px;color:var(--mu)"></div><label class="btn sm o" style="margin-top:8px;cursor:pointer;display:inline-flex;width:auto">Changer ma photo<input type="file" accept="image/*" hidden id="prof-photo-input"></label></div>
+        <button class="btn sm dark" id="logout-user-btn">Se déconnecter</button>
+      </div>
+      <div class="stat-row" id="prof-stats"></div>
+      <div style="margin-top:14px"><button class="btn" data-go="publier">+ Proposer un bien</button></div>
+    </div>
+    <div class="box" id="my-listings-box" style="display:none">
+      <h2 style="margin-top:0">Mes annonces</h2>
+      <div id="my-listings"></div>
+    </div>
+    <div class="box" id="admin-session-box" style="display:none">
+      <div class="prof-head">
+        <div class="avatar">★</div>
+        <div class="prof-info"><span class="status-pill status-live">● Session administrateur</span><h2 id="admin-session-info" style="font-size:17px"></h2></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn sm" data-go="admin">Ouvrir le tableau de bord</button>
+        <button class="btn sm o" id="admin-personal-btn2" style="display:none">Utiliser mon compte personnel</button>
+        <button class="btn sm dark" id="logout-admin-btn2">Déconnexion Admin</button>
+      </div>
+    </div>
+    <div class="auth-card" id="auth-wrap">
+    <div class="auth-intro"><h1 style="font-size:24px">Votre espace CongoBrick</h1><p>Gérez vos annonces et échangez avec notre équipe en toute simplicité.</p></div>
+    <div class="seg">
+      <button class="a" id="tab-signup">Inscription</button>
+      <button id="tab-signin">Connexion</button>
+    </div>
+    <div class="box" id="box-signup">
+      <h2 style="margin-top:0">Créer mon compte CongoBrick</h2>
+      <div class="form-group"><label>Nom complet</label><input id="su-name" placeholder="Ex: Jean Mavoungou"></div>
+      <div class="form-group"><label>Numéro de téléphone</label><input id="su-tel" type="tel" placeholder="+242 06 000 00 00"></div>
+      <div class="form-group"><label>Type de compte</label>
+        <select id="su-type"><option value="Acheteur / Locataire">Acheteur / Locataire</option><option value="Propriétaire / Vendeur">Propriétaire / Vendeur</option><option value="Agent / Agence">Agent / Agence</option></select></div>
+      <button class="btn" id="create-account-btn">Créer mon compte</button>
+      <p class="ok" id="su-msg"></p><p class="err" id="su-err"></p>
+    </div>
+    <div class="box" id="box-signin" style="display:none">
+      <h2 style="margin-top:0">Connexion à mon compte</h2>
+      <div class="form-group"><label>Numéro de téléphone</label><input id="si-tel" type="text" autocomplete="off" placeholder="+242 06 000 00 00"></div>
+      <button class="btn" id="user-login-btn">Accéder à mon compte</button>
+      <p style="text-align:center;margin-top:12px"><button id="first-setup-link" style="display:none;background:none;border:0;color:var(--mu);font-size:12px;cursor:pointer;text-decoration:underline">Première configuration</button></p>
+      <p class="err" id="si-err"></p>
+    </div>
+    <div class="box" id="box-superadmin" style="display:none">
+      <h2 style="margin-top:0">Connexion Administration</h2>
+      <p id="sa-setup-hint" style="font-size:13px"></p>
+      <div class="form-group"><label>Téléphone administrateur</label><input id="sa-tel" type="tel" placeholder="Entrez votre numéro Super Admin"></div>
+      <div class="form-group"><label id="sa-pin-label">Code PIN</label><input id="sa-pin" type="password" placeholder="Choisissez ou entrez votre code PIN"></div>
+      <button class="btn" id="sa-login-btn">Valider et entrer dans Admin</button>
+      <p class="err" id="sa-err"></p>
+    </div>
+    </div>
+    <div class="box" id="account-messages-box" style="display:none">
+      <div class="chat-head"><img class="avatar" id="cb-avatar" alt="CongoBrick" style="object-fit:contain;background:#fff;border:1px solid var(--ln);padding:3px"><div><b>Équipe CongoBrick</b><div style="font-size:12px;color:var(--ok-tx)">● En ligne · <span id="support-mail-msg"></span></div></div></div>
+      <div class="msgs chatbox" id="thread"><div class="m">Bonjour ! Bienvenue sur CongoBrick. Depuis votre compte, vous pouvez envoyer vos messages concernant vos biens ou le pourcentage.</div></div>
+      <div class="composer"><input id="mi" autocomplete="off" placeholder="Écrire un message"><button class="sendbtn" id="send" aria-label="Envoyer">➤</button></div>
+      <p class="err" id="msg-err"></p>
+    </div>
+  </section>
+
+  <section id="admin">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div><h1 style="margin-bottom:2px">Tableau de bord Administration</h1><div id="admin-role-badge" style="font-size:13px;color:var(--or);font-weight:700"></div><button class="btn sm o" id="admin-personal-btn" style="margin-top:8px">Utiliser mon compte personnel</button></div>
+      <div id="admin-perms-list"></div>
+    </div>
+    <div class="kpi-grid" id="admin-kpis"></div>
+    <div class="box" id="panel-validation"><h2 style="margin-top:0">Annonces en attente de validation</h2><div id="admin-pending"></div></div>
+    <div class="box" id="panel-listings"><h2 style="margin-top:0">Annonces en ligne (Publicité &amp; Pourcentages)</h2><div id="admin-live"></div></div>
+    <div class="box" id="panel-inbox">
+      <h2 style="margin-top:0">Messagerie</h2>
+      <div id="inbox-list"></div>
+      <div id="inbox-chat" style="display:none">
+        <div class="chat-head" id="inbox-head"></div>
+        <div class="msgs chatbox" id="inbox-thread"></div>
+        <div class="composer"><input id="inbox-input" autocomplete="off" placeholder="Répondre à ce compte"><button class="sendbtn" id="inbox-send" aria-label="Envoyer">➤</button></div>
+        <button class="btn sm dark" id="inbox-back" style="margin-top:8px">← Toutes les conversations</button>
+      </div>
+    </div>
+    <div class="box" id="panel-users"><h2 style="margin-top:0">Comptes utilisateurs inscrits</h2><div id="admin-users-list"></div></div>
+    <div class="box" id="panel-sa-creds" style="display:none">
+      <h2 style="margin-top:0">Identifiants Super Admin enregistrés</h2>
+      <p style="font-size:13px">Modifiez ici votre numéro ou votre code PIN : l’enregistrement est automatique sur ce navigateur.</p>
+      <div class="row" style="margin-bottom:10px">
+        <div style="flex:1"><label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Numéro Super Admin</label><input id="cfg-sa-tel" type="tel" placeholder="Numéro Super Admin"></div>
+        <div style="flex:1"><label style="display:block;font-size:12px;font-weight:600;margin-bottom:4px">Nouveau code PIN</label><input id="cfg-sa-pin" type="password" placeholder="Nouveau code PIN"></div>
+      </div>
+      <button class="btn sm" id="save-sa-creds-btn">Enregistrer automatiquement</button>
+      <p class="ok" id="cfg-sa-msg"></p><p class="err" id="cfg-sa-err"></p>
+    </div>
+    <div class="box" id="panel-team" style="display:none">
+      <h2 style="margin-top:0">Équipe Admin (<span id="team-count"></span>)</h2>
+      <p style="font-size:13px">Limite : maximum 5 administrateurs et 1 seul Super Admin.</p>
+      <div id="admin-team-list"></div>
+      <div class="row" style="margin-top:12px">
+        <input id="new-admin-name" style="flex:1;min-width:140px" placeholder="Nom du membre"><input id="new-admin-tel" type="tel" style="flex:1;min-width:140px" placeholder="Téléphone (facultatif)"><input id="new-admin-pin" type="password" style="flex:1;min-width:120px" placeholder="Code d’accès (4+)">
+        <select id="new-admin-role" style="width:auto"><option value="validation">Validation</option><option value="gestion">Gestionnaire</option></select>
+        <button class="btn sm" id="add-admin-btn">+ Ajouter</button>
+      </div>
+      <p class="err" id="team-err"></p>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <h1>À propos de CongoBrick</h1>
+    <p>CongoBrick — <i>Investir dans le futur</i> — accompagne la vente, la location et la promotion de biens immobiliers au Congo.</p>
+    <div class="box">
+      <p style="margin:0;color:var(--tx)"><b>• Pourcentage &amp; accompagnement :</b> Discussion directe avant publication et accord clair sur la commission.</p>
+      <p style="margin:8px 0 0;color:var(--tx)"><b>• Publicité « À la une » :</b> Mise en avant prioritaire des biens.</p>
+      <p style="margin:8px 0 0;color:var(--tx)"><b>• E-mail officiel :</b> <span id="support-mail-about" style="color:var(--or);font-weight:700"></span></p>
+    </div>
+    <h2>Programme investisseurs</h2>
+    <div class="box"><p style="margin:0">Intéressé par le développement de CongoBrick ? Contactez-nous à l’adresse officielle ci-dessus.</p></div>
+    <button class="btn o" id="inv">Devenir investisseur</button>
+    <p class="ok" id="invm"></p>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-go="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Accueil</button>
+  <button data-go="recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Recherche</button>
+  <button data-go="publier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Publier</button>
+  <button data-go="compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Compte</button>
+</nav>
+
+<script>
+var LOGO_SRC='logo.png';var ICON_SRC='icon.png';
+var STORAGE_SA_KEY = 'congobrick_superadmin_creds_v1';
+var ADMIN_CONFIG = {
+  maximum: 5, superAdminCount: 1, approvalRequired: 1, supportEmail: "congobrick12@gmail.com",
+  roles: {
+    superadmin: ["manage_admins","manage_users","approve_listings","manage_listings","manage_payments","manage_commissions","manage_settings","view_reports"],
+    validation: ["review_listings","approve_listings"],
+    gestion: ["review_listings","approve_listings","manage_listings","manage_commissions","manage_users"]
+  }
+};
+function loadSuperAdminCreds(){
+  try{var raw=localStorage.getItem(STORAGE_SA_KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p.pin==='string')return{tel:p.tel||'',pin:p.pin};}}catch(e){}
+  return{tel:'',pin:''};
+}
+function saveSuperAdminCreds(tel,pin){
+  var c={tel:tel.trim(),pin:pin.trim()};
+  try{localStorage.setItem(STORAGE_SA_KEY,JSON.stringify(c));}catch(e){}
+  return c;
+}
+var saCreds = loadSuperAdminCreds();
+var STORAGE_DATA_KEY='congobrick_data_v1', STORAGE_TEAM_KEY='congobrick_team_v1';
+function loadTeam(){try{var r=localStorage.getItem(STORAGE_TEAM_KEY);if(r)return JSON.parse(r)||[];}catch(e){}return [];}
+var ADMIN_TEAM=[{name:'Super Admin',contact:saCreds.tel||ADMIN_CONFIG.supportEmail,role:'superadmin'}].concat(loadTeam());
+function saveTeam(){try{localStorage.setItem(STORAGE_TEAM_KEY,JSON.stringify(ADMIN_TEAM.slice(1)));}catch(e){}}
+var ROLE_LABELS={superadmin:'Super Admin',validation:'Validation',gestion:'Gestionnaire'};
+var PERM_LABELS={manage_admins:'Équipe admin',manage_users:'Comptes',approve_listings:'Valider les annonces',review_listings:'Examiner les annonces',manage_listings:'Gérer les annonces',manage_payments:'Paiements',manage_commissions:'Pourcentages',manage_settings:'Paramètres',view_reports:'Rapports'};
+function adminIdentity(){
+  if(currentAdminName)return{name:currentAdminName,tel:currentAdminTel};
+  if(currentAdminRole==='superadmin')return{name:'Super Admin',tel:saCreds.tel};
+  var m=ADMIN_TEAM.slice(1).find(function(x){return x.contact.replace(/\s+/g,'')===currentAdminTel.replace(/\s+/g,'');});
+  return{name:m?m.name:'Admin',tel:currentAdminTel};
+}
+var USERS = [
+  {name:'Paul Nkounkou',tel:'+242 06 510 22 10',type:'Propriétaire / Vendeur'},
+  {name:'Clarisse Loemba',tel:'+242 05 402 88 19',type:'Acheteur / Locataire'}
+];
+var currentUser=null, currentAdminRole=null, currentAdminTel='', currentAdminName='', commEdit=-1;
+function hasPerm(p){if(!currentAdminRole||!ADMIN_CONFIG.roles[currentAdminRole])return false;return ADMIN_CONFIG.roles[currentAdminRole].indexOf(p)>-1;}
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+if(LOGO_SRC){$('brand-logo').src=LOGO_SRC;}
+else{
+  $('brand-logo').style.display='none';
+  var txt=document.createElement('span');
+  txt.innerHTML='<span style="color:#64748B;font-weight:700">Congo</span><span style="color:#EA580C;font-weight:800">Brick</span>';
+  txt.style.fontSize='18px';
+  $('brand-logo').parentNode.prepend(txt);
+}
+$('support-mail-msg').textContent=ADMIN_CONFIG.supportEmail;
+$('support-mail-about').textContent=ADMIN_CONFIG.supportEmail;
+
+var L = [
+  {t:'Maison',title:'Villa moderne 4 pièces avec jardin',m:'Acheter',loc:'Pointe-Noire · Loandjili',price:'65 000 000 FCFA',rawPrice:65000000,specs:'280 m² · 3 ch. · 2 SDB',desc:'Villa récente clôturée avec forage, suppresseur, séjour lumineux et cour spacieuse.',agent:'Partenaire vérifié CongoBrick',commission:'5%',status:'live',featured:true},
+  {t:'Appartement',title:'Appartement standing F3 climatisé',m:'Louer',loc:'Pointe-Noire · Centre-ville',price:'450 000 FCFA / mois',rawPrice:450000,specs:'110 m² · 2 ch. · 2 SDB',desc:'Appartement sécurisé avec groupe électrogène, cuisine équipée et accès rapide.',agent:'Partenaire vérifié CongoBrick',commission:'10%',status:'live',featured:true},
+  {t:'Terrain',title:'Parcelle constructible 500 m² bornée',m:'Acheter',loc:'Brazzaville · Kintélé',price:'18 000 000 FCFA',rawPrice:18000000,specs:'500 m² · Zone résidentielle',desc:'Terrain plat prêt à bâtir à proximité de l’axe principal.',agent:'Partenaire vérifié CongoBrick',commission:'5%',status:'live',featured:false}
+];
+var sel=0, filt='Tous';
+var ICONS={'Maison':'🏡','Appartement':'🏢','Terrain':'🌳','Local commercial':'🏬'};
+var GRAD={'Maison':'#FED7AA,#FDBA74','Appartement':'#BFDBFE,#93C5FD','Terrain':'#BBF7D0,#86EFAC','Local commercial':'#E9D5FF,#D8B4FE'};
+function ph(l){if(l.photos&&l.photos.length)return '<div class="ph" style="background:#e2e8f0 center/cover no-repeat url('+l.photos[0]+')"></div>';return '<div class="ph" style="background:linear-gradient(135deg,'+(GRAD[l.t]||GRAD.Maison)+')">'+(ICONS[l.t]||'🏠')+'</div>';}
+
+function refreshSaFormState(){
+  saCreds=loadSuperAdminCreds();
+  if(saCreds.tel)$('sa-tel').value=saCreds.tel;
+  $('first-setup-link').style.display=saCreds.pin?'none':'inline-block';
+  if(!saCreds.pin){
+    $('sa-setup-hint').textContent='Première connexion : saisissez votre numéro et choisissez votre code PIN. Le site les enregistrera automatiquement.';
+    $('sa-pin-label').textContent='Définir votre code PIN Super Admin';
+  }else{
+    $('sa-setup-hint').textContent='Numéro enregistré automatiquement sur cet appareil. Saisissez votre code PIN pour accéder à Admin.';
+    $('sa-pin-label').textContent='Code PIN';
+  }
+}
+function syncHeader(){
+  $('admin-nav-btn').style.display=currentAdminRole?'inline-block':'none';
+  $('logout-admin-btn').style.display=currentAdminRole?'inline-block':'none';
+  $('header-auth-btn').textContent=currentUser?('Compte ('+currentUser.name.split(' ')[0]+')'):(currentAdminRole?'Mon compte':'Connexion / Compte');
+  var logged=!!currentUser;
+  $('user-profile-card').style.display=logged?'block':'none';
+  $('my-listings-box').style.display=logged?'block':'none';
+  $('auth-wrap').style.display=(logged||currentAdminRole)?'none':'block';
+  $('admin-session-box').style.display=currentAdminRole?'block':'none';
+  if(currentAdminRole){var idn1=adminIdentity();$('admin-session-info').textContent=idn1.name+' · '+(ROLE_LABELS[currentAdminRole]||currentAdminRole);}
+  $('admin-personal-btn2').style.display=(currentAdminRole&&!logged)?'inline-block':'none';
+  $('account-messages-box').style.display=logged?'block':'none';if(logged)renderThread();
+  if(logged){
+    var pa0=$('prof-avatar');if(currentUser.photo){pa0.textContent='';pa0.style.background='url('+currentUser.photo+') center/cover';}else{pa0.style.background='';pa0.textContent=initials(currentUser.name);}
+    $('prof-name').textContent=currentUser.name;
+    $('prof-meta').textContent=currentUser.type+' · '+currentUser.tel;
+    var mine=L.filter(function(x){return x.agent===currentUser.name;});
+    var pend=mine.filter(function(x){return x.status==='pending';}).length;
+    $('prof-stats').innerHTML='<div class="stat"><b>'+mine.length+'</b><small>Annonces</small></div><div class="stat"><b>'+pend+'</b><small>En attente</small></div><div class="stat"><b>'+(mine.length-pend)+'</b><small>En ligne</small></div>';
+    $('my-listings').innerHTML=mine.length?mine.map(function(x){return '<div class="list-row"><div><span class="status-pill '+(x.status==='live'?'status-live">En ligne':'status-pending">En attente')+'</span> <b>'+esc(x.title)+'</b><div style="font-size:13px;color:var(--mu)">'+esc(x.price)+' · '+esc(x.loc)+'</div></div></div>';}).join(''):'<div class="empty">Vous n’avez pas encore d’annonce.<br>Proposez votre premier bien pour démarrer.</div>';
+  }
+}
+function liveItems(){return L.map(function(l,i){return{l:l,i:i};}).filter(function(x){return x.l.status==='live';});}
+function card(item){
+  var l=item.l,i=item.i;
+  var badge=l.featured?'<span class="badge featured">★ À la une</span>':'<span class="badge">'+(l.m==='Acheter'?'À vendre':'À louer')+'</span>';
+  return '<button class="card" data-b="'+i+'"><div class="ph-wrap">'+ph(l)+badge+likeBtn(l,i)+'</div><div class="cb"><span class="pr">'+l.price+'</span><div class="title-card">'+l.title+'</div><div class="meta">'+l.specs+'</div><div class="loc">📍 '+l.loc+'</div></div></button>';
+}
+function renderHome(){$('home-list').innerHTML=liveItems().map(card).join('')||'<p>Aucune annonce publiée pour le moment.</p>';}
+function renderSearch(){
+  var q=$('q').value.toLowerCase();
+  $('chips').innerHTML=['Tous','Acheter','Louer','Maison','Appartement','Terrain','Local commercial'].map(function(c){return '<button class="chip'+(c===filt?' a':'')+'" data-f="'+c+'">'+c+'</button>';}).join('');
+  var h=liveItems().filter(function(x){
+    var mc=(filt==='Tous'||x.l.m===filt||x.l.t===filt);
+    var mt=(x.l.title+' '+x.l.loc+' '+x.l.t).toLowerCase().indexOf(q)>-1;
+    return mc&&mt;
+  }).map(card).join('');
+  $('s-list').innerHTML=h||'<p>Aucun bien ne correspond à votre recherche.</p>';
+}
+function renderDetail(){
+  var l=L[sel];if(!l)return;
+  $('detail').innerHTML=
+    '<div class="detail-ph">'+ph(l)+likeBtn(l,sel)+'</div>'+(l.photos&&l.photos.length>1?'<div class="thumbs" style="margin-bottom:14px">'+l.photos.slice(1).map(function(p){return '<div class="th"><img src="'+p+'" alt=""></div>';}).join('')+'</div>':'')+
+    '<span style="color:var(--or);font-weight:700;font-size:13px;text-transform:uppercase">'+l.t+' · '+(l.m==='Acheter'?'À vendre':'À louer')+'</span>'+
+    '<h1 style="margin-top:4px">'+l.title+'</h1>'+
+    '<div class="pr" style="font-size:24px;margin:4px 0">'+l.price+'</div>'+
+    '<div style="color:var(--mu);font-size:14px">📍 '+l.loc+'</div>'+
+    '<div class="specs-bar">'+l.specs+'</div>'+
+    '<h2>Description du bien</h2><p style="color:var(--tx)">'+l.desc+'</p>'+
+    '<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div><b>'+l.agent+'</b><div style="font-size:13px;color:var(--mu)">Accompagnement &amp; mise en relation CongoBrick</div></div><button class="btn o" style="width:auto" data-interest="'+sel+'">Discuter</button></div></div>'+
+    '<button class="btn" id="interest-btn" data-interest="'+sel+'">💬 Je suis intéressé(e) — discuter avec l’équipe</button>'+
+    '<p style="font-size:13px;margin-top:8px">Aucun paiement en ligne : un administrateur vous répond dans la messagerie et vous accompagne pour la visite et les conditions.</p>';
+}
+function renderAdmin(){
+  if(!currentAdminRole){location.hash='compte';return;}
+  saCreds=loadSuperAdminCreds();
+  var perms=ADMIN_CONFIG.roles[currentAdminRole]||[];
+  $('admin-role-badge').textContent='Connecté : '+adminIdentity().name+' · '+(ROLE_LABELS[currentAdminRole]||currentAdminRole);
+  $('admin-perms-list').innerHTML=perms.map(function(p){return '<span class="perm-tag">'+(PERM_LABELS[p]||p)+'</span>';}).join('');
+  var all=L.map(function(l,i){return{l:l,i:i};});
+  var pending=all.filter(function(x){return x.l.status==='pending';});
+  var live=all.filter(function(x){return x.l.status==='live';});
+  var featuredCount=L.filter(function(x){return x.featured&&x.status==='live';}).length;
+  var msgCount=MSGS.length;
+  var vol=L.reduce(function(s,x){return s+(x.rawPrice||0);},0);
+  $('admin-kpis').innerHTML=
+    '<div class="kpi"><b>'+pending.length+'</b><small>En attente</small></div>'+
+    '<div class="kpi"><b>'+live.length+'</b><small>Annonces en ligne</small></div>'+
+    '<div class="kpi"><b>'+featuredCount+'</b><small>À la une</small></div>'+
+    '<div class="kpi"><b>'+USERS.length+'</b><small>Comptes créés</small></div>'+
+    '<div class="kpi"><b>'+msgCount+'</b><small>Messages</small></div>'+'<div class="kpi"><b>'+L.reduce(function(a,x){return a+(x.likes?x.likes.length:0);},0)+'</b><small>Likes</small></div>'+
+    '<div class="kpi"><b>'+vol.toLocaleString('fr-FR')+'</b><small>Volume FCFA</small></div>';
+  $('panel-validation').style.display=(hasPerm('review_listings')||hasPerm('approve_listings'))?'block':'none';
+  $('admin-pending').innerHTML=pending.length?pending.map(function(x){
+    var a='';
+    if(hasPerm('approve_listings'))a+='<button class="btn sm" data-approve="'+x.i+'">Valider &amp; Publier</button>';
+    a+='<button class="btn sm o" data-chat="'+esc(x.l.ownerTel||'')+'">Messages</button>';
+    if(hasPerm('manage_listings'))a+='<button class="btn sm dark" data-del="'+x.i+'">Refuser</button>';
+    return '<div class="list-row"><div><span class="status-pill status-pending">En attente</span> <b>'+x.l.title+'</b> — <span style="color:var(--or);font-weight:700">'+x.l.price+'</span><div style="font-size:13px;color:var(--mu)">📍 '+x.l.loc+' · Pourcentage : <b>'+x.l.commission+'</b> · Compte : <b>'+esc(x.l.agent)+'</b> · Contact : '+(x.l.contact||'Non renseigné')+'</div>'+adminThumbs(x.i,x.l)+'</div><div class="row-actions">'+a+'</div></div>';
+  }).join(''):'<p>Aucune demande en attente.</p>';
+  $('admin-live').innerHTML=live.length?live.map(function(x){
+    var a='';
+    if(hasPerm('manage_commissions')){
+      if(commEdit===x.i)a+='<input id="comm-input" style="width:90px;min-height:36px" value="'+x.l.commission+'"><button class="btn sm" data-comm-ok="'+x.i+'">OK</button>';
+      else a+='<button class="btn sm o" data-comm="'+x.i+'">Modifier %</button>';
+    }
+    if(hasPerm('manage_listings'))a+='<button class="btn sm o" data-feat="'+x.i+'">'+(x.l.featured?'Retirer À la une':'Mettre À la une')+'</button>';
+    if(hasPerm('manage_listings'))a+='<button class="btn sm dark" data-del="'+x.i+'">Supprimer</button>';
+    return '<div class="list-row"><div><span class="status-pill status-live">En ligne</span> '+(x.l.featured?'<span class="status-pill" style="background:var(--or-soft);color:var(--or)">★ À la une</span> ':'')+'<b>'+x.l.title+'</b> — <span style="color:var(--or);font-weight:700">'+x.l.price+'</span><div style="font-size:13px;color:var(--mu)">📍 '+x.l.loc+' · Pourcentage : <b>'+x.l.commission+'</b></div>'+adminThumbs(x.i,x.l)+'</div><div class="row-actions">'+a+'</div></div>';
+  }).join(''):'<p>Aucune annonce en ligne.</p>';
+  renderInbox();
+  $('panel-users').style.display=hasPerm('manage_users')?'block':'none';
+  $('admin-users-list').innerHTML=USERS.length?USERS.map(function(u,idx){
+    return '<div class="list-row"><div><b>'+u.name+'</b> <span class="perm-tag">'+u.type+'</span><div style="font-size:13px;color:var(--mu)">'+u.tel+'</div></div><div class="row-actions"><button class="btn sm dark" data-del-user="'+idx+'">Supprimer</button></div></div>';
+  }).join(''):'<p>Aucun compte utilisateur enregistré.</p>';
+  if(currentAdminRole==='superadmin'){
+    $('panel-sa-creds').style.display='block';
+    $('cfg-sa-tel').value=saCreds.tel||'';
+    $('cfg-sa-pin').value=saCreds.pin||'';
+  }else{$('panel-sa-creds').style.display='none';}
+  if(hasPerm('manage_admins')){
+    $('panel-team').style.display='block';
+    $('team-count').textContent=ADMIN_TEAM.length+' / '+ADMIN_CONFIG.maximum;
+    $('admin-team-list').innerHTML=ADMIN_TEAM.map(function(m,idx){
+      return '<div class="list-row"><div><b>'+m.name+'</b> <span class="perm-tag">'+(ROLE_LABELS[m.role]||m.role)+'</span><div style="font-size:12px;color:var(--mu)">'+(m.contact||'')+'</div></div>'+(m.role!=='superadmin'?'<button class="btn sm dark" data-rem-admin="'+idx+'">Retirer</button>':'<span style="font-size:12px;color:var(--or);font-weight:700">Super Admin unique</span>')+'</div>';
+    }).join('');
+  }else{$('panel-team').style.display='none';}
+}
+function setAuthTab(tab){
+  ['signup','signin','superadmin'].forEach(function(k){
+    var tb=$('tab-'+k);if(tb)tb.classList.toggle('a',tab===k);
+    $('box-'+k).style.display=tab===k?'block':'none';
+  });
+  if(tab==='superadmin')refreshSaFormState();
+}
+function route(){
+  var v=location.hash.slice(1)||'accueil';
+  if(!$(v)||$(v).tagName!=='SECTION')v='accueil';
+  if(v==='admin'&&!currentAdminRole)v='compte';
+  syncHeader();
+  document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===v);});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('a',b.dataset.go===v);});
+  if(v==='accueil')renderHome();
+  if(v==='bien')renderDetail();
+  if(v==='recherche')renderSearch();
+  if(v==='compte')refreshSaFormState();
+  if(v==='admin')renderAdmin();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var b=t.closest('[data-b]'),g=t.closest('[data-go]'),f=t.closest('[data-f]'),app=t.closest('[data-approve]'),feat=t.closest('[data-feat]'),del=t.closest('[data-del]'),comm=t.closest('[data-comm]'),commOk=t.closest('[data-comm-ok]'),remAdmin=t.closest('[data-rem-admin]'),delUser=t.closest('[data-del-user]');
+  var pr=t.closest('[data-pub-rm]');
+  if(pr){pubPhotos.splice(+pr.dataset.pubRm,1);renderPubPhotos();return;}
+  var ar=t.closest('[data-adm-rm]');
+  if(ar&&currentAdminRole){var pa=ar.dataset.admRm.split(':');L[+pa[0]].photos.splice(+pa[1],1);renderAdmin();return;}
+  var ac=t.closest('[data-adm-cover]');
+  if(ac&&currentAdminRole){var pc=ac.dataset.admCover.split(':'),ph0=L[+pc[0]].photos;ph0.unshift(ph0.splice(+pc[1],1)[0]);renderAdmin();return;}
+  var lk=t.closest('[data-like]');
+  if(lk){var li0=L[+lk.dataset.like];
+    if(!currentUser){location.hash='compte';setAuthTab('signin');$('si-err').textContent='Connectez-vous ou créez un compte pour aimer une annonce.';return;}
+    li0.likes=li0.likes||[];var ix0=li0.likes.indexOf(currentUser.tel);if(ix0>-1)li0.likes.splice(ix0,1);else li0.likes.push(currentUser.tel);
+    refreshView();return;}
+  var it=t.closest('[data-interest]');
+  if(it){var li=L[+it.dataset.interest];
+    if(!currentUser){location.hash='compte';setAuthTab('signin');$('si-err').textContent='Connectez-vous ou créez un compte pour discuter avec l’équipe.';return;}
+    var had=MSGS.some(function(m){return m.u===currentUser.tel&&m.ref&&m.ref.t===li.title;});
+    if(!had){var now=Date.now();
+      MSGS.push({u:currentUser.tel,name:currentUser.name,who:'user',text:'Bonjour, je suis intéressé(e) par ce bien. Pouvons-nous en discuter ?',ts:now,ref:{t:li.title,p:li.price,l:li.loc}});
+      MSGS.push({u:currentUser.tel,name:'Équipe CongoBrick',who:'team',text:'Merci pour votre intérêt ! Un administrateur vous répond très vite ici pour organiser la visite et les conditions.',ts:now+1,auto:true});}
+    location.hash='compte';return;}
+  var ch=t.closest('[data-chat]');
+  if(ch&&currentAdminRole){inboxKey=ch.dataset.chat||null;renderAdmin();var pb=$('panel-inbox');if(pb)pb.scrollIntoView();return;}
+  if(t.id==='inbox-back'){inboxKey=null;renderInbox();return;}
+  if(t.id==='inbox-send'&&currentAdminRole&&inboxKey){var iv=$('inbox-input').value.trim();if(iv){MSGS.push({u:inboxKey,name:'Équipe CongoBrick · '+adminIdentity().name,who:'team',text:iv,ts:Date.now()});$('inbox-input').value='';renderInbox();}return;}
+  var cv0=t.closest('[data-conv]');
+  if(cv0&&currentAdminRole){inboxKey=cv0.dataset.conv;renderInbox();return;}
+  if(b){sel=+b.dataset.b;location.hash='bien';return;}
+  if(f){filt=f.dataset.f;renderSearch();return;}
+  if(g){location.hash=g.dataset.go;return;}
+  if(t.id==='first-setup-link'){setAuthTab('superadmin');return;}
+  if(t.id==='tab-signup'){setAuthTab('signup');return;}
+  if(t.id==='tab-signin'){setAuthTab('signin');return;}
+  if(t.id==='tab-superadmin'){setAuthTab('superadmin');return;}
+  if(t.id==='create-account-btn'){
+    $('su-err').textContent='';$('su-msg').textContent='';
+    var name=$('su-name').value.trim(),tel=normPhone($('su-tel').value),type=$('su-type').value;
+    if(name.length<2){$('su-err').textContent='Veuillez saisir votre nom complet.';return;}
+    if(!tel){$('su-err').textContent=PHONE_ERR;return;}
+    if(USERS.some(function(u){return normPhone(u.tel)===tel;})){$('su-err').textContent='Ce numéro a déjà un compte. Utilisez « Connexion ».';return;}
+    var nu={name:name,tel:tel,type:type};
+    USERS.push(nu);currentUser=nu;
+    $('su-name').value='';$('su-tel').value='';
+    $('su-msg').textContent='Compte créé ! Vous pouvez envoyer vos messages ci-dessous.';
+    syncHeader();return;
+  }
+  if(t.id==='user-login-btn'){
+    $('si-err').textContent='';
+    var tv=$('si-tel').value.trim();
+    if(!tv){$('si-err').textContent='Entrez votre numéro de téléphone.';return;}
+    var adm=adminByCode(tv.replace(/\s+/g,''));
+    if(adm){currentAdminRole=adm.role;currentAdminName=adm.name;currentAdminTel=adm.tel;$('si-tel').value='';syncHeader();location.hash='admin';return;}
+    var pt=normPhone(tv);
+    if(!pt){$('si-err').textContent=PHONE_ERR;return;}
+    var found=USERS.find(function(u){return normPhone(u.tel)===pt;});
+    if(!found){$('si-err').textContent='Aucun compte avec ce numéro. Créez votre compte dans « Inscription ».';return;}
+    currentUser=found;
+    syncHeader();return;
+  }
+  if(t.id==='sa-login-btn'){
+    $('sa-err').textContent='';
+    var saTel=$('sa-tel').value.trim(),saPin=$('sa-pin').value.trim();currentAdminTel=saTel;
+    if(!saTel){$('sa-err').textContent='Entrez votre numéro Super Admin.';return;}
+    if(!saPin){$('sa-err').textContent='Entrez votre code PIN Super Admin.';return;}
+    saCreds=loadSuperAdminCreds();
+    if(!saCreds.pin){
+      saCreds=saveSuperAdminCreds(saTel,saPin);
+      ADMIN_TEAM[0].contact=saCreds.tel;
+      currentAdminRole='superadmin';$('sa-pin').value='';syncHeader();location.hash='admin';return;
+    }
+    var nz=function(x){return x.replace(/\s+/g,'');};
+    var isSuper=(!saCreds.tel||nz(saTel)===nz(saCreds.tel))&&saPin===saCreds.pin;
+    var mem=ADMIN_TEAM.slice(1).find(function(m){return nz(m.contact)===nz(saTel)&&m.pin===saPin;});
+    if(!isSuper&&!mem){$('sa-err').textContent='Numéro ou code PIN incorrect.';return;}
+    currentAdminRole=isSuper?'superadmin':mem.role;$('sa-pin').value='';syncHeader();location.hash='admin';return;
+  }
+  if(t.id==='save-sa-creds-btn'&&currentAdminRole==='superadmin'){
+    $('cfg-sa-err').textContent='';$('cfg-sa-msg').textContent='';
+    var nt=$('cfg-sa-tel').value.trim(),np=$('cfg-sa-pin').value.trim();
+    if(!nt||!np){$('cfg-sa-err').textContent='Renseignez le numéro et le code PIN avant d’enregistrer.';return;}
+    saCreds=saveSuperAdminCreds(nt,np);ADMIN_TEAM[0].contact=saCreds.tel;
+    renderAdmin();$('cfg-sa-msg').textContent='Numéro et code PIN enregistrés automatiquement.';return;
+  }
+  if(t.id==='admin-personal-btn'||t.id==='admin-personal-btn2'){
+    var idn=adminIdentity();
+    var ex=USERS.find(function(u){return idn.tel&&u.tel===idn.tel;});
+    if(!ex){ex={name:idn.name,tel:idn.tel||'—',type:'Propriétaire / Vendeur'};USERS.push(ex);}
+    currentUser=ex;syncHeader();location.hash='compte';return;
+  }
+  if(t.id==='logout-admin-btn'||t.id==='logout-admin-btn2'){currentAdminRole=null;currentAdminTel='';currentAdminName='';syncHeader();if(location.hash==='#admin')location.hash='accueil';return;}
+  if(t.id==='logout-user-btn'){currentUser=null;syncHeader();return;}
+  if(app&&hasPerm('approve_listings')){L[+app.dataset.approve].status='live';renderAdmin();return;}
+  if(feat&&hasPerm('manage_listings')){var ix=+feat.dataset.feat;L[ix].featured=!L[ix].featured;renderAdmin();return;}
+  if(comm&&hasPerm('manage_commissions')){commEdit=+comm.dataset.comm;renderAdmin();return;}
+  if(commOk&&hasPerm('manage_commissions')){
+    var nv=$('comm-input').value.trim();
+    if(nv)L[+commOk.dataset.commOk].commission=nv;
+    commEdit=-1;renderAdmin();return;
+  }
+  if(del&&hasPerm('manage_listings')){L.splice(+del.dataset.del,1);commEdit=-1;renderAdmin();return;}
+  if(delUser&&hasPerm('manage_users')){USERS.splice(+delUser.dataset.delUser,1);renderAdmin();return;}
+  if(remAdmin&&hasPerm('manage_admins')){ADMIN_TEAM.splice(+remAdmin.dataset.remAdmin,1);saveTeam();renderAdmin();return;}
+  if(t.id==='add-admin-btn'&&hasPerm('manage_admins')){
+    $('team-err').textContent='';
+    if(ADMIN_TEAM.length>=ADMIN_CONFIG.maximum){$('team-err').textContent='Limite atteinte : maximum '+ADMIN_CONFIG.maximum+' administrateurs.';return;}
+    var an=$('new-admin-name').value.trim(),at=$('new-admin-tel').value.trim(),ap=$('new-admin-pin').value.replace(/\s+/g,''),nr=$('new-admin-role').value;
+    var atn=at?normPhone(at):'';
+    if(an.length<2||ap.length<4){$('team-err').textContent='Renseignez le nom et un code d’accès d’au moins 4 caractères.';return;}
+    if(at&&!atn){$('team-err').textContent=PHONE_ERR;return;}
+    if(adminByCode(ap)){$('team-err').textContent='Ce code est déjà utilisé. Choisissez-en un autre.';return;}
+    ADMIN_TEAM.push({name:an,contact:atn,pin:ap,role:nr});saveTeam();
+    ['new-admin-name','new-admin-tel','new-admin-pin'].forEach(function(id){$(id).value='';});renderAdmin();
+  }
+  if(t.id==='inv')$('invm').textContent='Demande enregistrée. Contact : '+ADMIN_CONFIG.supportEmail;
+  if(t.id==='send'){
+    $('msg-err').textContent='';
+    if(!currentUser){$('msg-err').textContent='Connectez votre compte pour envoyer un message.';return;}
+    var v=$('mi').value.trim();
+    if(v){MSGS.push({u:currentUser.tel,name:currentUser.name,who:'user',text:v,ts:Date.now()});$('mi').value='';renderThread();}
+  }
+  if(t.id==='home-search-btn'){$('q').value=$('home-q').value;location.hash='recherche';}
+  if(t.id==='publish-btn'){
+    $('pub-err').textContent='';
+    var title=$('p-title').value.trim();
+    var pn=Number($('p-price').value.trim())||0;
+    var cv=$('p-comm').value;
+    var contact=normPhone($('p-contact').value||(currentUser?currentUser.tel:''));
+    var ploc=$('p-loc').value.trim();
+    var perr=!currentUser?'Connectez-vous ou créez un compte pour envoyer une annonce.':title.length<5?'Donnez un titre d’au moins 5 caractères.':!ploc?'Indiquez la ville et le quartier.':!(pn>0)?'Indiquez un prix valide en FCFA.':!contact?PHONE_ERR:'';
+    if(perr){$('pub-err').textContent=perr;return;}
+    L.unshift({t:$('p-type').value,title:title,m:$('p-mode').value,loc:$('p-loc').value.trim()||'Pointe-Noire',price:pn?pn.toLocaleString('fr-FR')+' FCFA':'Prix à discuter',rawPrice:pn,specs:$('p-specs').value.trim()||'Surface à préciser',desc:$('p-desc').value.trim()||'Détails à confirmer lors de l’échange.',agent:currentUser?currentUser.name:'Partenaire CongoBrick',ownerTel:currentUser?currentUser.tel:'',commission:cv,contact:contact,status:'pending',featured:$('p-feat').checked,photos:pubPhotos.slice()});
+    var recapTxt='Nouvelle proposition : "'+title+'" ('+(pn?pn.toLocaleString('fr-FR')+' FCFA':'prix à discuter')+') — '+cv+' — Tél : '+contact+'.';
+    MSGS.push({u:currentUser.tel,name:currentUser.name,who:'user',text:recapTxt,ts:Date.now()});
+    $('pub-msg').textContent='Demande envoyée en attente de validation !';pubPhotos=[];renderPubPhotos();
+    setTimeout(function(){$('pub-msg').textContent='';location.hash='compte';},800);
+  }
+});
+var MSGS=[],SEEN={},USEEN={},inboxKey=null;
+function initials(n){return String(n||'?').split(' ').map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();}
+function hhmm(t){var d=new Date(t);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+function avatarFor(u,cls){if(u&&u.photo)return '<div class="av '+(cls||'')+'" style="background:url('+u.photo+') center/cover"></div>';return '<div class="av '+(cls||'')+'">'+esc(initials(u?u.name:'?'))+'</div>';}
+function likeBtn(l,i){var n=(l.likes||[]).length,on=currentUser&&(l.likes||[]).indexOf(currentUser.tel)>-1;return '<span class="like'+(on?' on':'')+'" data-like="'+i+'">'+(on?'♥':'♡')+' '+n+'</span>';}
+function refreshView(){var v=location.hash.slice(1)||'accueil';if(v==='accueil')renderHome();else if(v==='recherche')renderSearch();else if(v==='bien')renderDetail();}
+function hm(t){return new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});}
+function dayLabel(t){var d=new Date(t),n=new Date(),y=new Date(n.getTime()-864e5);return d.toDateString()===n.toDateString()?'Aujourd’hui':d.toDateString()===y.toDateString()?'Hier':d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});}
+function bubble(m,mine){
+  var av=m.who==='team'?'<img class="av sm" src="'+ICON_SRC+'" alt="">':avatarFor(USERS.find(function(x){return x.tel===m.u;})||{name:m.name},'sm');
+  var seen=m.who==='user'?(SEEN[m.u]||0)>=m.ts:(USEEN[m.u]||0)>=m.ts;
+  var ref=m.ref?'<div class="refcard"><b>🏠 '+esc(m.ref.t)+'</b>'+esc(m.ref.p)+' · '+esc(m.ref.l)+'</div>':'';
+  return '<div class="mrow'+(mine?' me':'')+'">'+av+'<div class="m"><div class="nm">'+esc(m.name)+'</div>'+ref+esc(m.text)+'<span class="mt">'+hm(m.ts)+(mine?'<span class="tk'+(seen?' rd':'')+'">✓✓</span>':'')+'</span></div></div>';
+}
+function renderMsgs(ms,isMine){var out='',last='';ms.forEach(function(m){var dl=dayLabel(m.ts);if(dl!==last){out+='<div class="dsep"><span>'+dl+'</span></div>';last=dl;}out+=bubble(m,isMine(m));});return out;}
+function renderThread(){
+  if(!currentUser)return;var el=$('thread');
+  if(location.hash==='#compte')USEEN[currentUser.tel]=Date.now();
+  var ms=MSGS.filter(function(m){return m.u===currentUser.tel;});
+  el.innerHTML=ms.length?renderMsgs(ms,function(m){return m.who==='user';}):'<div class="dsep"><span>Aujourd’hui</span></div><div class="mrow"><img class="av sm" src="'+ICON_SRC+'" alt=""><div class="m"><div class="nm">Équipe CongoBrick</div>Bonjour ! Écrivez-nous ici au sujet de vos biens. Notre équipe vous répond.</div></div>';
+  el.scrollTop=el.scrollHeight;
+}
+function renderInbox(){
+  var keys=[];MSGS.forEach(function(m){if(keys.indexOf(m.u)<0)keys.push(m.u);});
+  var list=$('inbox-list'),chat=$('inbox-chat');
+  function usr(k){return USERS.find(function(x){return x.tel===k;})||{name:k,tel:k,type:''};}
+  function unr(k){return MSGS.filter(function(m){return m.u===k&&m.who==='user'&&m.ts>(SEEN[k]||0);}).length;}
+  if(inboxKey){
+    var u=usr(inboxKey);SEEN[inboxKey]=Date.now();
+    list.style.display='none';chat.style.display='block';
+    $('inbox-head').innerHTML=avatarFor(u)+'<div><b>'+esc(u.name)+'</b><div style="font-size:12px;color:var(--mu)">'+esc(u.type)+' · '+esc(u.tel)+'</div></div>';
+    var th=$('inbox-thread');
+    th.innerHTML=renderMsgs(MSGS.filter(function(m){return m.u===inboxKey;}),function(m){return m.who==='team';})||'<div class="dsep"><span>Aucun message — écrivez le premier</span></div>';
+    th.scrollTop=th.scrollHeight;
+  }else{
+    list.style.display='block';chat.style.display='none';
+    list.innerHTML=keys.length?keys.map(function(k){var u=usr(k),ms=MSGS.filter(function(m){return m.u===k;}),last=ms[ms.length-1],n=unr(k);
+      return '<div class="list-row conv" data-conv="'+esc(k)+'"><div class="prof-head">'+avatarFor(u)+'<div><b>'+esc(u.name)+'</b>'+(n?'<span class="unread">'+n+'</span>':'')+' <span class="perm-tag">'+esc(u.type)+'</span><div style="font-size:12px;color:var(--mu)">'+esc(u.tel)+' · '+esc(last.text.slice(0,50))+'</div></div></div><span style="font-size:12px;color:var(--mu)">'+hhmm(last.ts)+'</span></div>';}).join(''):'<div class="empty">Aucune conversation pour le moment.</div>';
+  }
+  var tot=keys.reduce(function(a,k){return a+unr(k);},0);
+  $('panel-inbox').querySelector('h2').textContent='Messagerie'+(tot?' ('+tot+' non lu'+(tot>1?'s':'')+')':'');
+}
+var PHONE_ERR='Numéro invalide : 9 chiffres attendus (ex : 06 510 22 10 ou +242 06 510 22 10).';
+function normPhone(v){var d=String(v||'').replace(/\D/g,'');if(d.indexOf('00242')===0)d=d.slice(5);else if(d.indexOf('242')===0&&d.length>9)d=d.slice(3);if(d.length===8)d='0'+d;if(!/^0\d{8}$/.test(d))return '';return '+242 '+d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5,7)+' '+d.slice(7,9);}
+function adminByCode(c){saCreds=loadSuperAdminCreds();if(!c)return null;
+  if(saCreds.pin&&c===saCreds.pin)return{role:'superadmin',name:'Super Admin',tel:saCreds.tel};
+  var m=ADMIN_TEAM.slice(1).find(function(x){return x.pin===c;});
+  return m?{role:m.role,name:m.name,tel:m.contact||''}:null;}
+var pubPhotos=[];
+function compress(file,cb,mx){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,(mx||900)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72));};im.onerror=function(){cb(null);};im.src=r.result;};r.onerror=function(){cb(null);};r.readAsDataURL(file);}
+function addPhotos(files,arr,done){var list=Array.prototype.slice.call(files).slice(0,Math.max(0,4-arr.length));var n=list.length;if(!n){done();return;}list.forEach(function(f){compress(f,function(d){if(d)arr.push(d);if(--n===0)done();});});}
+function renderPubPhotos(){$('p-thumbs').innerHTML=pubPhotos.map(function(p,i){return '<div class="th"><img src="'+p+'" alt=""><button type="button" data-pub-rm="'+i+'">×</button></div>';}).join('');}
+function adminThumbs(i,l){var ph=l.photos||[];return '<div class="thumbs">'+ph.map(function(p,k){return '<div class="th"><img src="'+p+'" alt="" data-adm-cover="'+i+':'+k+'" title="Photo principale">'+(k===0?'<em>Principale</em>':'')+'<button type="button" data-adm-rm="'+i+':'+k+'">×</button></div>';}).join('')+'<label class="btn sm o addph">+ Photo<input type="file" accept="image/*" multiple hidden data-admin-add="'+i+'"></label></div>';}
+document.addEventListener('change',function(e){var el=e.target;
+  if(el.id==='prof-photo-input'&&currentUser&&el.files[0]){compress(el.files[0],function(d){if(d){currentUser.photo=d;persist();syncHeader();renderThread();}},240);el.value='';}
+  else if(el.id==='p-photos'){addPhotos(el.files,pubPhotos,function(){renderPubPhotos();el.value='';persist();});}
+  else if(el.hasAttribute&&el.hasAttribute('data-admin-add')&&currentAdminRole){var l=L[+el.dataset.adminAdd];if(!l.photos)l.photos=[];addPhotos(el.files,l.photos,function(){renderAdmin();persist();});}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.target.id==='mi'||e.target.id==='inbox-input')){e.preventDefault();$(e.target.id==='mi'?'send':'inbox-send').click();}});
+document.addEventListener('input',function(e){var el=e.target;if(el.type==='tel'){var v=el.value.replace(/[^\d+\s]/g,'');if(v!==el.value)el.value=v;}});
+function persist(){try{localStorage.setItem(STORAGE_DATA_KEY,JSON.stringify({L:L,USERS:USERS,MSGS:MSGS,SEEN:SEEN,USEEN:USEEN,cu:currentUser?currentUser.tel:''}));}catch(e){}}
+try{var sv=JSON.parse(localStorage.getItem(STORAGE_DATA_KEY)||'null');
+  if(sv){if(sv.L)L=sv.L;if(sv.USERS)USERS=sv.USERS;if(sv.MSGS)MSGS=sv.MSGS;if(sv.SEEN)SEEN=sv.SEEN;if(sv.USEEN)USEEN=sv.USEEN;
+    if(sv.cu)currentUser=USERS.find(function(u){return u.tel===sv.cu;})||null;}}catch(e){}
+$('cb-avatar').src=ICON_SRC;
+document.addEventListener('click',function(){setTimeout(persist,0);});
+$('q').addEventListener('input',renderSearch);
+window.addEventListener('hashchange',route);
+refreshSaFormState();
+route();
+</script>
+</body>
+</html>
